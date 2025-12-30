@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Mentor - Daily Alarm & Motivation</title>
+    <meta name="theme-color" content="#4361ee">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏰</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All the CSS styles from the previous code */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #ef233c;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --morning-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --night-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            --achievement-gold: #ffd700;
+            --achievement-silver: #c0c0c0;
+            --achievement-bronze: #cd7f32;
+        }
+
+        body {
+            background: var(--morning-gradient);
+            color: white;
+            min-height: 100vh;
+            transition: background 1s ease;
+            padding-bottom: 80px;
+        }
+
+        body.night-mode {
+            background: var(--night-gradient);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .settings-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .settings-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+        }
+
+        /* Daily Motivation Section */
+        .motivation-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        .daily-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .motivation-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .motivation-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .motivation-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .progress-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .progress-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .progress-card .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .progress-bars {
+            margin-top: 20px;
+        }
+
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        /* Achievements Section */
+        .achievements-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(0.7);
+        }
+
+        .achievement-card.unlocked {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid var(--accent);
+        }
+
+        .achievement-card.unlocked.gold {
+            border-color: var(--achievement-gold);
+        }
+
+        .achievement-card.unlocked.silver {
+            border-color: var(--achievement-silver);
+        }
+
+        .achievement-card.unlocked.bronze {
+            border-color: var(--achievement-bronze);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card.unlocked.gold .achievement-icon {
+            color: var(--achievement-gold);
+        }
+
+        .achievement-card.unlocked.silver .achievement-icon {
+            color: var(--achievement-silver);
+        }
+
+        .achievement-card.unlocked.bronze .achievement-icon {
+            color: var(--achievement-bronze);
+        }
+
+        .achievement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .achievement-progress {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .achievement-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* Streak Celebration */
+        .streak-celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s;
+        }
+
+        .streak-celebration.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .celebration-content {
+            background: var(--morning-gradient);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.5s;
+        }
+
+        .streak-celebration.active .celebration-content {
+            transform: scale(1);
+        }
+
+        .celebration-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--achievement-gold);
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Common Components */
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e11570;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Alarm Section */
+        .alarm-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .alarm-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .current-time {
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .alarm-status {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(76, 201, 240, 0.2);
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .alarm-status.active {
+            background: rgba(248, 150, 30, 0.3);
+            color: #ffd166;
+        }
+
+        .time-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .time-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 2.5rem;
+            width: 100px;
+            text-align: center;
+            color: white;
+            font-family: 'Courier New', monospace;
+        }
+
+        .alarm-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .user-stats {
+                display: none;
+            }
+            
+            .current-time {
+                font-size: 3.5rem;
+            }
+            
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .alarm-controls, .motivation-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Stats -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-bell"></i>
+            <span>Morning Mentor</span>
+        </div>
+        
+        <div class="user-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Tasks Done</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="achievementCount">0</div>
+                <div class="stat-label">Achievements</div>
+            </div>
+        </div>
+        
+        <button class="settings-btn" id="settingsBtn">
+            <i class="fas fa-cog"></i>
+        </button>
+    </header>
+
+    <div class="container">
+        <!-- Daily Motivation Section -->
+        <section class="motivation-section">
+            <h2 class="section-title">
+                <i class="fas fa-quote-left"></i>
+                Daily Inspiration
+            </h2>
+            
+            <div class="daily-quote" id="dailyQuote">
+                Loading your daily inspiration...
+            </div>
+            <div class="quote-author" id="quoteAuthor"></div>
+            
+            <div class="motivation-controls">
+                <button class="motivation-btn" id="newQuoteBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    New Quote
+                </button>
+                <button class="motivation-btn" id="saveQuoteBtn">
+                    <i class="fas fa-heart"></i>
+                    Save Quote
+                </button>
+                <button class="motivation-btn" id="shareQuoteBtn">
+                    <i class="fas fa-share"></i>
+                    Share
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress Tracking Section -->
+        <section class="progress-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Your Progress
+            </h2>
+            
+            <div class="progress-stats">
+                <div class="progress-card">
+                    <i class="fas fa-fire"></i>
+                    <div class="value" id="streakStat">0</div>
+                    <div class="label">Current Streak</div>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="value" id="completionRate">0%</div>
+                    <div class="label">Task Completion</div>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="value" id="productiveDays">0</div>
+                    <div class="label">Productive Days</div>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-trophy"></i>
+                    <div class="value" id="level">1</div>
+                    <div class="label">Current Level</div>
+                </div>
+            </div>
+            
+            <div class="progress-bars">
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Weekly Goal Progress</span>
+                        <span id="weeklyProgress">0/7 days</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="weeklyProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Monthly Consistency</span>
+                        <span id="monthlyProgress">0/30 days</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="monthlyProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Level Progress</span>
+                        <span id="levelProgress">0/100 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="levelProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="achievements-section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                Achievements
+            </h2>
+            
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Alarm Section -->
+        <section class="alarm-section">
+            <h2 class="section-title">
+                <i class="fas fa-clock"></i>
+                Daily Alarm
+            </h2>
+            
+            <div class="alarm-display">
+                <div class="current-time" id="currentTime">00:00:00</div>
+                <div class="alarm-status" id="alarmStatus">Alarm Off</div>
+                
+                <div class="time-selector">
+                    <input type="number" class="time-input" id="alarmHour" min="1" max="12" value="7">
+                    <div style="font-size: 2.5rem; font-weight: bold;">:</div>
+                    <input type="number" class="time-input" id="alarmMinute" min="0" max="59" value="30">
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="motivation-btn active" id="amBtn">AM</button>
+                        <button class="motivation-btn" id="pmBtn">PM</button>
+                    </div>
+                </div>
+                
+                <div class="alarm-controls">
+                    <button class="btn btn-primary" id="setAlarmBtn">
+                        <i class="fas fa-bell"></i>
+                        Set Alarm
+                    </button>
+                    <button class="btn btn-secondary" id="snoozeBtn" disabled>
+                        <i class="fas fa-redo"></i>
+                        Snooze (10 min)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Streak Celebration Modal -->
+    <div class="streak-celebration" id="streakCelebration">
+        <div class="celebration-content">
+            <div class="celebration-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h1 id="celebrationTitle">Amazing Streak!</h1>
+            <p id="celebrationMessage">You've maintained a 7-day streak! Keep up the great work!</p>
+            <button class="btn btn-primary" id="celebrateCloseBtn">
+                <i class="fas fa-check"></i>
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ==================== APP STATE ====================
+        let appState = {
+            // User progress
+            streak: 0,
+            totalTasksCompleted: 0,
+            productiveDays: 0,
+            experiencePoints: 0,
+            level: 1,
+            
+            // Daily stats
+            todayTasksCompleted: 0,
+            lastActiveDate: null,
+            weeklyProgress: [0, 0, 0, 0, 0, 0, 0], // Last 7 days
+            monthlyProgress: [], // Last 30 days
+            
+            // Achievements
+            achievements: {
+                earlyBird: { unlocked: false, progress: 0, goal: 5 },
+                streakMaster: { unlocked: false, progress: 0, goal: 7 },
+                taskCrusher: { unlocked: false, progress: 0, goal: 50 },
+                weekWarrior: { unlocked: false, progress: 0, goal: 7 },
+                monthMonarch: { unlocked: false, progress: 0, goal: 30 },
+                perfectWeek: { unlocked: false, progress: 0, goal: 7 },
+                quoteCollector: { unlocked: false, progress: 0, goal: 10 },
+                alarmPro: { unlocked: false, progress: 0, goal: 30 },
+                productivityGuru: { unlocked: false, progress: 0, goal: 100 },
+                consistencyKing: { unlocked: false, progress: 0, goal: 100 }
+            },
+            
+            // Motivational quotes
+            savedQuotes: [],
+            currentQuote: null,
+            
+            // Alarm
+            alarmTime: null,
+            alarmActive: false
+        };
+
+        // Quote database
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs",
+                category: "work"
+            },
+            {
+                text: "Your time is limited, don't waste it living someone else's life.",
+                author: "Steve Jobs",
+                category: "life"
+            },
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi",
+                category: "motivation"
+            },
+            {
+                text: "Don't watch the clock; do what it does. Keep going.",
+                author: "Sam Levenson",
+                category: "perseverance"
+            },
+            {
+                text: "The secret of getting ahead is getting started.",
+                author: "Mark Twain",
+                category: "productivity"
+            },
+            {
+                text: "It's not whether you get knocked down, it's whether you get up.",
+                author: "Vince Lombardi",
+                category: "resilience"
+            },
+            {
+                text: "The only limit to our realization of tomorrow will be our doubts of today.",
+                author: "Franklin D. Roosevelt",
+                category: "optimism"
+            },
+            {
+                text: "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+                author: "Zig Ziglar",
+                category: "growth"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt",
+                category: "belief"
+            },
+            {
+                text: "The way to get started is to quit talking and begin doing.",
+                author: "Walt Disney",
+                category: "action"
+            },
+            {
+                text: "Morning is an important time of day, because how you spend your morning can often tell you what kind of day you are going to have.",
+                author: "Lemony Snicket",
+                category: "morning"
+            },
+            {
+                text: "Wake up with determination. Go to bed with satisfaction.",
+                author: "Anonymous",
+                category: "determination"
+            },
+            {
+                text: "Every sunrise is an invitation for us to arise and brighten someone's day.",
+                author: "Richelle E. Goodrich",
+                category: "kindness"
+            },
+            {
+                text: "The sun himself is weak when he first rises, and gathers strength and courage as the day gets on.",
+                author: "Charles Dickens",
+                category: "persistence"
+            },
+            {
+                text: "Each morning we are born again. What we do today is what matters most.",
+                author: "Buddha",
+                category: "mindfulness"
+            }
+        ];
+
+        // Achievements database
+        const achievementsList = [
+            {
+                id: "earlyBird",
+                title: "Early Bird",
+                description: "Wake up before 7 AM for 5 days",
+                icon: "fas fa-sun",
+                tier: "bronze",
+                xpReward: 50
+            },
+            {
+                id: "streakMaster",
+                title: "Streak Master",
+                description: "Maintain a 7-day alarm streak",
+                icon: "fas fa-fire",
+                tier: "silver",
+                xpReward: 100
+            },
+            {
+                id: "taskCrusher",
+                title: "Task Crusher",
+                description: "Complete 50 tasks",
+                icon: "fas fa-tasks",
+                tier: "silver",
+                xpReward: 150
+            },
+            {
+                id: "weekWarrior",
+                title: "Week Warrior",
+                description: "Use the app for 7 consecutive days",
+                icon: "fas fa-calendar-week",
+                tier: "bronze",
+                xpReward: 75
+            },
+            {
+                id: "monthMonarch",
+                title: "Month Monarch",
+                description: "Use the app for 30 days",
+                icon: "fas fa-calendar-alt",
+                tier: "gold",
+                xpReward: 300
+            },
+            {
+                id: "perfectWeek",
+                title: "Perfect Week",
+                description: "Complete all tasks for 7 days straight",
+                icon: "fas fa-star",
+                tier: "gold",
+                xpReward: 250
+            },
+            {
+                id: "quoteCollector",
+                title: "Quote Collector",
+                description: "Save 10 inspirational quotes",
+                icon: "fas fa-quote-right",
+                tier: "bronze",
+                xpReward: 50
+            },
+            {
+                id: "alarmPro",
+                title: "Alarm Pro",
+                description: "Successfully wake up to alarm 30 times",
+                icon: "fas fa-bell",
+                tier: "silver",
+                xpReward: 200
+            },
+            {
+                id: "productivityGuru",
+                title: "Productivity Guru",
+                description: "Reach level 10",
+                icon: "fas fa-chart-line",
+                tier: "gold",
+                xpReward: 500
+            },
+            {
+                id: "consistencyKing",
+                title: "Consistency King",
+                description: "Maintain 100-day streak",
+                icon: "fas fa-crown",
+                tier: "gold",
+                xpReward: 1000
+            }
+        ];
+
+        // ==================== DOM ELEMENTS ====================
+        const currentTimeEl = document.getElementById('currentTime');
+        const alarmStatusEl = document.getElementById('alarmStatus');
+        const setAlarmBtn = document.getElementById('setAlarmBtn');
+        const snoozeBtn = document.getElementById('snoozeBtn');
+        const amBtn = document.getElementById('amBtn');
+        const pmBtn = document.getElementById('pmBtn');
+        const alarmHourEl = document.getElementById('alarmHour');
+        const alarmMinuteEl = document.getElementById('alarmMinute');
+        
+        // Motivation elements
+        const dailyQuoteEl = document.getElementById('dailyQuote');
+        const quoteAuthorEl = document.getElementById('quoteAuthor');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const saveQuoteBtn = document.getElementById('saveQuoteBtn');
+        const shareQuoteBtn = document.getElementById('shareQuoteBtn');
+        
+        // Progress elements
+        const streakStatEl = document.getElementById('streakStat');
+        const completionRateEl = document.getElementById('completionRate');
+        const productiveDaysEl = document.getElementById('productiveDays');
+        const levelEl = document.getElementById('level');
+        const weeklyProgressEl = document.getElementById('weeklyProgress');
+        const weeklyProgressFillEl = document.getElementById('weeklyProgressFill');
+        const monthlyProgressEl = document.getElementById('monthlyProgress');
+        const monthlyProgressFillEl = document.getElementById('monthlyProgressFill');
+        const levelProgressEl = document.getElementById('levelProgress');
+        const levelProgressFillEl = document.getElementById('levelProgressFill');
+        
+        // Header stats
+        const currentStreakEl = document.getElementById('currentStreak');
+        const totalTasksEl = document.getElementById('totalTasks');
+        const achievementCountEl = document.getElementById('achievementCount');
+        
+        // Achievements
+        const achievementsGridEl = document.getElementById('achievementsGrid');
+        
+        // Celebration modal
+        const streakCelebrationEl = document.getElementById('streakCelebration');
+        const celebrationTitleEl = document.getElementById('celebrationTitle');
+        const celebrationMessageEl = document.getElementById('celebrationMessage');
+        const celebrateCloseBtn = document.getElementById('celebrateCloseBtn');
+
+        // ==================== INITIALIZATION ====================
+        function initApp() {
+            loadAppState();
+            updateDateTime();
+            setupEventListeners();
+            
+            // Update time every second
+            setInterval(updateDateTime, 1000);
+            
+            // Check alarm every second
+            setInterval(checkAlarm, 1000);
+            
+            // Initialize components
+            loadDailyQuote();
+            updateProgressDisplay();
+            updateAchievementsDisplay();
+            updateHeaderStats();
+            
+            // Check for streak updates
+            checkStreakUpdate();
+            
+            // Check for achievements
+            checkAchievements();
+            
+            // Register service worker for PWA
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(console.error);
+            }
+        }
+
+        // ==================== MOTIVATION FEATURES ====================
+
+        // Load a random daily quote
+        function loadDailyQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            appState.currentQuote = quotes[randomIndex];
+            
+            dailyQuoteEl.textContent = `"${appState.currentQuote.text}"`;
+            quoteAuthorEl.textContent = `— ${appState.currentQuote.author}`;
+            
+            // Add XP for viewing quote
+            addExperience(1);
+        }
+
+        // Save current quote to favorites
+        function saveCurrentQuote() {
+            if (appState.currentQuote && !appState.savedQuotes.some(q => q.text === appState.currentQuote.text)) {
+                appState.savedQuotes.push(appState.currentQuote);
+                
+                // Update achievement progress
+                updateAchievementProgress('quoteCollector', 1);
+                
+                // Show notification
+                showNotification('Quote saved to favorites!', 'success');
+                
+                // Save state
+                saveAppState();
+            } else {
+                showNotification('Quote already saved!', 'info');
+            }
+        }
+
+        // Share current quote
+        function shareCurrentQuote() {
+            if (appState.currentQuote) {
+                const text = `"${appState.currentQuote.text}" — ${appState.currentQuote.author}\n\nShared from Morning Mentor App`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Inspirational Quote',
+                        text: text,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback to clipboard
+                    navigator.clipboard.writeText(text)
+                        .then(() => showNotification('Quote copied to clipboard!', 'success'))
+                        .catch(() => showNotification('Failed to share quote', 'error'));
+                }
+            }
+        }
+
+        // ==================== PROGRESS TRACKING ====================
+
+        // Update progress display
+        function updateProgressDisplay() {
+            // Calculate completion rate
+            const completionRate = appState.totalTasksCompleted > 0 ? 
+                Math.round((appState.todayTasksCompleted / appState.totalTasksCompleted) * 100) : 0;
+            
+            // Update stats
+            streakStatEl.textContent = appState.streak;
+            completionRateEl.textContent = `${completionRate}%`;
+            productiveDaysEl.textContent = appState.productiveDays;
+            levelEl.textContent = appState.level;
+            
+            // Update progress bars
+            const weeklyCompleted = appState.weeklyProgress.filter(day => day > 0).length;
+            weeklyProgressEl.textContent = `${weeklyCompleted}/7 days`;
+            weeklyProgressFillEl.style.width = `${(weeklyCompleted / 7) * 100}%`;
+            
+            const monthlyCompleted = appState.monthlyProgress.filter(day => day > 0).length;
+            monthlyProgressEl.textContent = `${monthlyCompleted}/30 days`;
+            monthlyProgressFillEl.style.width = `${(monthlyCompleted / 30) * 100}%`;
+            
+            // Level progress (100 XP per level)
+            const xpForNextLevel = appState.level * 100;
+            const xpInCurrentLevel = appState.experiencePoints % 100;
+            const levelProgressPercent = (xpInCurrentLevel / 100) * 100;
+            
+            levelProgressEl.textContent = `${xpInCurrentLevel}/100 XP`;
+            levelProgressFillEl.style.width = `${levelProgressPercent}%`;
+        }
+
+        // Update header stats
+        function updateHeaderStats() {
+            currentStreakEl.textContent = appState.streak;
+            totalTasksEl.textContent = appState.totalTasksCompleted;
+            
+            // Count unlocked achievements
+            const unlockedCount = Object.values(appState.achievements).filter(a => a.unlocked).length;
+            achievementCountEl.textContent = unlockedCount;
+        }
+
+        // Check and update streak
+        function checkStreakUpdate() {
+            const today = new Date().toDateString();
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            
+            // If first time using app today
+            if (appState.lastActiveDate !== today) {
+                // If last active was yesterday, increment streak
+                if (appState.lastActiveDate === yesterday) {
+                    appState.streak++;
+                    
+                    // Check for streak achievements
+                    updateAchievementProgress('streakMaster', 1);
+                    updateAchievementProgress('consistencyKing', 1);
+                    
+                    // Show celebration for milestone streaks
+                    if (appState.streak % 7 === 0) {
+                        showStreakCelebration(appState.streak);
+                    }
+                } else if (appState.lastActiveDate && appState.lastActiveDate !== today) {
+                    // Broken streak
+                    appState.streak = 1;
+                }
+                
+                appState.lastActiveDate = today;
+                saveAppState();
+                updateProgressDisplay();
+                updateHeaderStats();
+            }
+        }
+
+        // Add experience points
+        function addExperience(points) {
+            appState.experiencePoints += points;
+            
+            // Check for level up
+            const newLevel = Math.floor(appState.experiencePoints / 100) + 1;
+            if (newLevel > appState.level) {
+                appState.level = newLevel;
+                showNotification(`Level Up! You're now level ${appState.level}`, 'success');
+                
+                // Check for level achievement
+                if (appState.level >= 10) {
+                    unlockAchievement('productivityGuru');
+                }
+            }
+            
+            updateProgressDisplay();
+            saveAppState();
+        }
+
+        // Complete a task
+        function completeTask() {
+            appState.todayTasksCompleted++;
+            appState.totalTasksCompleted++;
+            
+            // Update weekly progress
+            const dayOfWeek = new Date().getDay();
+            appState.weeklyProgress[dayOfWeek] = 1;
+            
+            // Update monthly progress (last 30 days)
+            const todayStr = new Date().toDateString();
+            if (!appState.monthlyProgress.includes(todayStr)) {
+                appState.monthlyProgress.push(todayStr);
+                if (appState.monthlyProgress.length > 30) {
+                    appState.monthlyProgress.shift();
+                }
+            }
+            
+            // Add XP
+            addExperience(5);
+            
+            // Check for task achievements
+            updateAchievementProgress('taskCrusher', 1);
+            
+            // Check for perfect week
+            if (appState.weeklyProgress.every(day => day === 1)) {
+                unlockAchievement('perfectWeek');
+            }
+            
+            // Check for productive days
+            if (appState.todayTasksCompleted >= 3) {
+                appState.productiveDays++;
+                updateAchievementProgress('weekWarrior', 1);
+                updateAchievementProgress('monthMonarch', 1);
+            }
+            
+            updateProgressDisplay();
+            updateHeaderStats();
+            saveAppState();
+        }
+
+        // ==================== ACHIEVEMENTS SYSTEM ====================
+
+        // Update achievements display
+        function updateAchievementsDisplay() {
+            achievementsGridEl.innerHTML = '';
+            
+            achievementsList.forEach(achievement => {
+                const achievementData = appState.achievements[achievement.id];
+                const achievementEl = document.createElement('div');
+                
+                achievementEl.className = `achievement-card ${achievementData.unlocked ? 'unlocked' : 'locked'} ${achievementData.unlocked ? achievement.tier : ''}`;
+                achievementEl.innerHTML = `
+                    <div class="achievement-icon">
+                        <i class="${achievement.icon}"></i>
+                    </div>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                    ${!achievementData.unlocked ? `
+                        <div class="achievement-progress">
+                            <div class="achievement-progress-fill" style="width: ${(achievementData.progress / achievementData.goal) * 100}%"></div>
+                        </div>
+                        <small>${achievementData.progress}/${achievementData.goal}</small>
+                    ` : `
+                        <div class="achievement-tier">${achievement.tier.toUpperCase()}</div>
+                    `}
+                `;
+                
+                achievementsGridEl.appendChild(achievementEl);
+            });
+        }
+
+        // Update achievement progress
+        function updateAchievementProgress(achievementId, progress = 1) {
+            if (appState.achievements[achievementId]) {
+                const achievement = appState.achievements[achievementId];
+                
+                if (!achievement.unlocked) {
+                    achievement.progress += progress;
+                    
+                    // Check if achievement is unlocked
+                    if (achievement.progress >= achievement.goal) {
+                        unlockAchievement(achievementId);
+                    }
+                    
+                    saveAppState();
+                    updateAchievementsDisplay();
+                }
+            }
+        }
+
+        // Unlock an achievement
+        function unlockAchievement(achievementId) {
+            if (appState.achievements[achievementId] && !appState.achievements[achievementId].unlocked) {
+                appState.achievements[achievementId].unlocked = true;
+                
+                // Find achievement details
+                const achievementDetails = achievementsList.find(a => a.id === achievementId);
+                
+                // Add XP reward
+                if (achievementDetails) {
+                    addExperience(achievementDetails.xpReward);
+                }
+                
+                // Show notification
+                showNotification(`Achievement Unlocked: ${achievementDetails.title}`, 'success');
+                
+                // Update display
+                updateAchievementsDisplay();
+                updateHeaderStats();
+                saveAppState();
+            }
+        }
+
+        // Check for new achievements
+        function checkAchievements() {
+            // Check early bird achievement
+            const now = new Date();
+            if (now.getHours() < 7) {
+                updateAchievementProgress('earlyBird', 1);
+            }
+            
+            // Check alarm pro achievement (when alarm is triggered)
+            // This would be called from alarm trigger function
+        }
+
+        // ==================== CELEBRATION FEATURES ====================
+
+        // Show streak celebration
+        function showStreakCelebration(streak) {
+            celebrationTitleEl.textContent = streak === 7 ? '7-Day Streak!' : `${streak}-Day Streak!`;
+            celebrationMessageEl.textContent = streak === 7 
+                ? 'Amazing! You\'ve maintained a full week streak! Keep up the incredible work!'
+                : `Incredible! You've been consistent for ${streak} days in a row!`;
+            
+            streakCelebrationEl.classList.add('active');
+            createConfetti();
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#f72585', '#4361ee', '#4cc9f0', '#7209b7', '#ffd700'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.opacity = Math.random();
+                
+                document.body.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // ==================== ALARM FUNCTIONALITY ====================
+
+        // Update current time
+        function updateDateTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            currentTimeEl.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Set alarm
+        function setAlarm() {
+            if (appState.alarmActive) {
+                // Cancel alarm
+                appState.alarmActive = false;
+                appState.alarmTime = null;
+                setAlarmBtn.innerHTML = '<i class="fas fa-bell"></i> Set Alarm';
+                alarmStatusEl.textContent = 'Alarm Off';
+                alarmStatusEl.classList.remove('active');
+                snoozeBtn.disabled = true;
+            } else {
+                // Set new alarm
+                const hour = parseInt(alarmHourEl.value);
+                const minute = parseInt(alarmMinuteEl.value);
+                const isPM = pmBtn.classList.contains('active');
+                
+                // Convert to 24-hour format
+                let alarmHour = hour;
+                if (isPM && hour !== 12) alarmHour += 12;
+                if (!isPM && hour === 12) alarmHour = 0;
+                
+                // Create alarm time for today
+                const now = new Date();
+                appState.alarmTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), alarmHour, minute, 0);
+                
+                // If alarm time has passed today, set for tomorrow
+                if (appState.alarmTime < now) {
+                    appState.alarmTime.setDate(appState.alarmTime.getDate() + 1);
+                }
+                
+                appState.alarmActive = true;
+                setAlarmBtn.innerHTML = '<i class="fas fa-bell-slash"></i> Cancel Alarm';
+                alarmStatusEl.textContent = `Alarm set for ${formatTime(appState.alarmTime)}`;
+                alarmStatusEl.classList.add('active');
+                snoozeBtn.disabled = false;
+                
+                showNotification('Alarm set successfully!', 'success');
+            }
+            
+            saveAppState();
+        }
+
+        // Check alarm
+        function checkAlarm() {
+            if (!appState.alarmActive || !appState.alarmTime) return;
+            
+            const now = new Date();
+            
+            if (now.getHours() === appState.alarmTime.getHours() && 
+                now.getMinutes() === appState.alarmTime.getMinutes() && 
+                now.getSeconds() === appState.alarmTime.getSeconds()) {
+                
+                triggerAlarm();
+            }
+        }
+
+        // Trigger alarm
+        function triggerAlarm() {
+            // Play sound
+            playAlarmSound();
+            
+            // Update achievement progress
+            updateAchievementProgress('alarmPro', 1);
+            
+            // Add XP for waking up
+            addExperience(10);
+            
+            // Show notification
+            showNotification('Good morning! Time to start your day with purpose!', 'info');
+            
+            // Generate daily tasks notification
+            setTimeout(() => {
+                showNotification('Your daily tasks are ready! Check them out below.', 'info');
+            }, 2000);
+            
+            // Reset alarm for tomorrow
+            appState.alarmTime.setDate(appState.alarmTime.getDate() + 1);
+            saveAppState();
+        }
+
+        // Play alarm sound
+        function playAlarmSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sine';
+            gainNode.gain.value = 0.5;
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(1000, audioContext.currentTime + 0.5);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 1);
+            
+            oscillator.start();
+            
+            setTimeout(() => {
+                oscillator.stop();
+            }, 3000);
+        }
+
+        // Snooze alarm
+        function snoozeAlarm() {
+            if (appState.alarmTime) {
+                appState.alarmTime.setMinutes(appState.alarmTime.getMinutes() + 10);
+                alarmStatusEl.textContent = `Snoozed until ${formatTime(appState.alarmTime)}`;
+                showNotification('Alarm snoozed for 10 minutes', 'info');
+                saveAppState();
+            }
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+
+        // Format time for display
+        function formatTime(date) {
+            let hours = date.getHours();
+            let minutes = date.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            return `${hours}:${minutes} ${ampm}`;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            
+            // Style based on type
+            const bgColor = type === 'success' ? '#4cc9f0' : 
+                           type === 'error' ? '#ef233c' : 
+                           type === 'warning' ? '#f8961e' : 
+                           '#4361ee';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            // Add slideIn animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Save app state to localStorage
+        function saveAppState() {
+            localStorage.setItem('morningMentorState', JSON.stringify(appState));
+        }
+
+        // Load app state from localStorage
+        function loadAppState() {
+            const savedState = localStorage.getItem('morningMentorState');
+            if (savedState) {
+                appState = JSON.parse(savedState);
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Alarm controls
+            setAlarmBtn.addEventListener('click', setAlarm);
+            snoozeBtn.addEventListener('click', snoozeAlarm);
+            
+            // AM/PM buttons
+            amBtn.addEventListener('click', () => {
+                amBtn.classList.add('active');
+                pmBtn.classList.remove('active');
+            });
+            
+            pmBtn.addEventListener('click', () => {
+                pmBtn.classList.add('active');
+                amBtn.classList.remove('active');
+            });
+            
+            // Motivation controls
+            newQuoteBtn.addEventListener('click', loadDailyQuote);
+            saveQuoteBtn.addEventListener('click', saveCurrentQuote);
+            shareQuoteBtn.addEventListener('click', shareCurrentQuote);
+            
+            // Celebration modal
+            celebrateCloseBtn.addEventListener('click', () => {
+                streakCelebrationEl.classList.remove('active');
+            });
+            
+            // Time input validation
+            alarmHourEl.addEventListener('change', function() {
+                let value = parseInt(this.value);
+                if (value < 1) this.value = 1;
+                if (value > 12) this.value = 12;
+            });
+            
+            alarmMinuteEl.addEventListener('change', function() {
+                let value = parseInt(this.value);
+                if (value < 0) this.value = 0;
+                if (value > 59) this.value = 59;
+            });
+            
+            // Simulate task completion (for demo)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 't' || e.key === 'T') {
+                    completeTask();
+                    showNotification('Task completed! +5 XP', 'success');
+                }
+            });
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
